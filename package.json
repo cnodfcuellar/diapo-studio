@@ -1,0 +1,19 @@
+{
+  "name": "diapo-studio",
+  "version": "1.4.0",
+  "description": "Diapo Studio — Editor de presentaciones espaciales 3D",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "gallery": "vite --open /gallery.html"
+  },
+  "dependencies": {
+    "three": "^0.169.0",
+    "troika-three-text": "^0.54.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}
