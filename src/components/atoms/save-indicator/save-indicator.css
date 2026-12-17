@@ -1,0 +1,20 @@
+/* SaveIndicator — átomo · estilos */
+.save-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-family: var(--font-mono);
+  color: var(--color-text-dim);
+  transition: color var(--transition-fast), background var(--transition-fast);
+  user-select: none;
+  white-space: nowrap;
+}
+.save-indicator--idle { background: transparent; }
+.save-indicator--idle .save-indicator__label { display: none; }
+.save-indicator--saving { color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 14%, transparent); }
+.save-indicator--saving svg { animation: save-spin 1s linear infinite; }
+.save-indicator--saved { color: var(--color-success); background: color-mix(in srgb, var(--color-success) 14%, transparent); }
+@keyframes save-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

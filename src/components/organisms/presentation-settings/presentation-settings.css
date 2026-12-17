@@ -1,0 +1,23 @@
+/* PresentationSettings — organismo · estilos */
+.settings-panel {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 320px;
+  max-height: calc(100vh - 48px - 2 * var(--space-3));
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-panel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+.settings-panel__header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-3) var(--space-2); border-bottom: 1px solid var(--color-border); }
+.settings-panel__title { display: flex; align-items: center; }
+.settings-panel__body { flex: 1; overflow-y: auto; padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-3); }
+.settings-panel__sep { font-size: var(--font-size-xs); text-transform: uppercase; letter-spacing: 1px; color: var(--color-text-dim); border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-2); margin-top: var(--space-1); }
+.settings-panel__footer { padding: var(--space-2) var(--space-3); border-top: 1px solid var(--color-border); font-size: var(--font-size-xs); color: var(--color-text-dim); line-height: var(--line-height-base); }
+.gallery__component-stage .settings-panel { position: static; max-height: 420px; width: 100%; box-shadow: none; }

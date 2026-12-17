@@ -1,0 +1,17 @@
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+.label__text {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  letter-spacing: 0.2px;
+}
+.label__helper {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-dim);
+  line-height: 1.4;
+}

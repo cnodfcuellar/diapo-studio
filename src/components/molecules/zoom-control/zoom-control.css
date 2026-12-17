@@ -1,0 +1,42 @@
+/* ZoomControl — molécula · estilos */
+.zoom-control-wrap {
+  padding: 0;
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
+}
+
+.zoom-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(8px);
+}
+
+.zoom-control .btn--icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+}
+
+.zoom-control .btn--icon:hover {
+  background: var(--color-surface-2);
+}
+
+.zoom-control__pct {
+  min-width: 56px;
+  text-align: center;
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+  padding: 0 var(--space-1);
+  user-select: none;
+  font-feature-settings: "tnum";
+}
+
+.zoom-control__pct:hover { color: var(--color-text); }
