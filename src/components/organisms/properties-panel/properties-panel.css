@@ -1,0 +1,96 @@
+/* PropertiesPanel — organismo · estilos */
+.props-panel {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 280px;
+  max-height: calc(100vh - 48px - 2 * var(--space-3));
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-panel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.props-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.props-panel__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.props-panel__close {
+  margin-left: auto;
+}
+
+.props-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.props-panel__empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.props-panel__hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-dim);
+  line-height: var(--line-height-base);
+}
+
+.props-panel__identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.props-panel__badge-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-dim);
+  font-family: var(--font-mono);
+}
+
+.props-panel__id {
+  font-size: var(--font-size-xs);
+}
+
+.props-panel__sep {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-dim);
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+/* En la galería de componentes, el panel se muestra inline (no flotante) */
+.gallery__component-stage .props-panel {
+  position: static;
+  max-height: 360px;
+  width: 100%;
+  box-shadow: none;
+}
