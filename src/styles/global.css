@@ -1,0 +1,247 @@
+/* Estilos globales — Diapo Studio */
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Layout principal del editor (Semana 1: solo escena) */
+.app-shell {
+  display: grid;
+  grid-template-rows: 48px 1fr;
+  height: 100vh;
+}
+
+.app-topbar {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-4);
+  gap: var(--space-4);
+}
+
+.app-topbar__brand {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  letter-spacing: 0.3px;
+}
+.app-topbar__brand span { color: var(--color-accent); }
+
+/* Separadores visuales entre grupos de botones (FASE 4) */
+.app-topbar__sep {
+  width: 1px;
+  height: 24px;
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+/* Toast flotante (FASE 4) */
+.toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  animation: toast-slide-in 0.3s cubic-bezier(.22, 1, .36, 1);
+  max-width: 400px;
+}
+.toast--info {
+  border-color: var(--color-accent);
+}
+.toast--success {
+  border-color: var(--color-success);
+}
+.toast--warning {
+  border-color: var(--color-warning);
+}
+.toast__icon {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+.toast--success .toast__icon { color: var(--color-success); }
+.toast--warning .toast__icon { color: var(--color-warning); }
+.toast__text {
+  line-height: var(--line-height-base);
+}
+.toast--leaving {
+  animation: toast-slide-out 0.3s ease forwards;
+}
+@keyframes toast-slide-in {
+  from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+  to { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+@keyframes toast-slide-out {
+  from { transform: translateX(-50%) translateY(0); opacity: 1; }
+  to { transform: translateX(-50%) translateY(20px); opacity: 0; }
+}
+
+/* Highlight pulsante para guiar al usuario (FASE 4) */
+.highlight-pulse {
+  animation: highlight-pulse 1.2s ease-in-out 3;
+  border-radius: var(--radius-md);
+}
+@keyframes highlight-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent); }
+  50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-accent) 20%, transparent); }
+}
+
+/* Badge flotante 'Doble clic para editar' (FASE 4) */
+.slide-hover-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(124,156,255,.9);
+  color: #0d1117;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 5;
+  white-space: nowrap;
+}
+
+.app-main {
+  position: relative;
+  background: var(--scene-bg);
+  overflow: hidden;
+}
+
+/* Canvas 3D llena el área */
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* HUD superpuesto */
+.hud {
+  position: absolute;
+  z-index: var(--z-overlay);
+  background: rgba(22,27,34,.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+.hud--tl { top: var(--space-3); left: var(--space-3); }
+.hud--tr { top: var(--space-3); right: var(--space-3); }
+.hud--bl { bottom: var(--space-3); left: var(--space-3); }
+.hud--br { bottom: var(--space-3); right: var(--space-3); }
+.hud--bc { bottom: var(--space-3); left: 50%; transform: translateX(-50%); }
+.hud strong { color: var(--color-text); }
+.hud kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+}
+
+/* HUD de presentación — Semana 7 */
+.presentation-hud {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: rgba(13,17,23,.92);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(12px);
+}
+
+.presentation-hud .btn--icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--color-text);
+}
+
+.presentation-hud .btn--icon:hover {
+  background: var(--color-surface-2);
+  color: var(--color-accent);
+}
+
+.presentation-hud__counter {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  min-width: 60px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.presentation-hud .btn--ghost {
+  margin-left: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+/* Botón play/pause (Semana 9) — destacado */
+.presentation-hud .presentation-hud__play {
+  background: var(--color-accent) !important;
+  color: #0d1117 !important;
+  border-radius: 50%;
+  width: 38px !important;
+  height: 38px !important;
+}
+.presentation-hud .presentation-hud__play:hover {
+  background: var(--color-accent-hover) !important;
+  color: #0d1117 !important;
+}
+
+/* Barra de progreso del auto-play (Semana 9) */
+.presentation-hud {
+  position: absolute;
+  padding-bottom: 8px;
+}
+.presentation-hud__progress {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  height: 3px;
+  background: var(--color-border);
+  border-radius: 999px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+.presentation-hud--playing .presentation-hud__progress {
+  opacity: 1;
+}
+.presentation-hud__progress-fill {
+  height: 100%;
+  background: var(--color-accent);
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.05s linear;
+}

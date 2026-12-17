@@ -1,0 +1,169 @@
+/* ============================================================
+   Slide — plano HTML de una diapositiva renderizado por CSS3DRenderer.
+   Semana 5. Estilos aislados del resto de la UI: el div vive dentro del
+   contenedor del CSS3DRenderer, no en el DOM de la aplicación.
+   ============================================================ */
+.scene-css3d .slide {
+  display: block;
+  position: relative;
+  background: var(--color-surface, #161b22);
+  border: 1px solid var(--color-border, #30363d);
+  border-radius: 30px;
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.45),
+    0 0 0 3px rgba(124,156,255,.08) inset;
+  color: var(--color-text, #e6edf3);
+  font-family: var(--font-family, -apple-system, "Segoe UI", system-ui, sans-serif);
+  overflow: hidden;
+  user-select: none;
+  --slide-accent: #7c9cff;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.scene-css3d .slide__inner {
+  padding: 54px 66px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  background:
+    radial-gradient(ellipse at top right, color-mix(in srgb, var(--slide-accent) 14%, transparent) 0%, transparent 60%);
+}
+
+.scene-css3d .slide__badge {
+  display: inline-block;
+  font-size: 30px;
+  text-transform: uppercase;
+  letter-spacing: 4.5px;
+  color: var(--slide-accent);
+  font-weight: 600;
+  padding: 6px 24px;
+  border: 1px solid color-mix(in srgb, var(--slide-accent) 40%, transparent);
+  border-radius: 999px;
+  align-self: flex-start;
+}
+
+.scene-css3d .slide__title {
+  font-size: 66px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.9px;
+  outline: none;
+  color: var(--color-text, #e6edf3);
+  margin-top: 12px;
+}
+
+.scene-css3d .slide__subtitle {
+  font-size: 39px;
+  line-height: 1.5;
+  color: var(--color-text-muted, #8b949e);
+  outline: none;
+  flex: 1;
+}
+
+/* Estado seleccionado — resaltado del borde */
+.scene-css3d .slide--selected {
+  border-color: var(--slide-accent);
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.55),
+    0 0 0 2px var(--slide-accent),
+    0 0 30px color-mix(in srgb, var(--slide-accent) 35%, transparent);
+}
+
+/* Slide activo en presentación (Semana 9) — resaltado aún más fuerte,
+   con halo pulsante, distinto del seleccionado en editor. */
+.scene-css3d .slide--active {
+  border-color: var(--slide-accent);
+  box-shadow:
+    0 14px 40px rgba(0,0,0,.65),
+    0 0 0 3px var(--slide-accent),
+    0 0 60px color-mix(in srgb, var(--slide-accent) 50%, transparent),
+    0 0 120px color-mix(in srgb, var(--slide-accent) 25%, transparent);
+  transform: translateZ(0);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* Modo edición inline — campos editables, cursor de texto */
+.scene-css3d .slide--editing {
+  cursor: text;
+  box-shadow:
+    0 14px 40px rgba(0,0,0,.55),
+    0 0 0 2px var(--slide-accent),
+    0 0 50px color-mix(in srgb, var(--slide-accent) 45%, transparent);
+}
+
+.scene-css3d .slide--editing [data-prop] {
+  cursor: text;
+  border-radius: 4px;
+}
+
+.scene-css3d .slide--editing [data-prop]:focus {
+  background: color-mix(in srgb, var(--slide-accent) 12%, transparent);
+  box-shadow: 0 0 0 2px var(--slide-accent);
+}
+
+/* ============================================================
+   Variantes por plantilla — Semana 6
+   ============================================================ */
+
+/* title: layout centrado */
+.scene-css3d .slide__inner--center {
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.scene-css3d .slide__title--xl {
+  font-size: 90px;
+  line-height: 1.15;
+}
+
+/* title+paragraph: tipografía más densa */
+.scene-css3d .slide__inner--prose {
+  gap: 42px;
+}
+
+.scene-css3d .slide__paragraph {
+  font-size: 39px;
+  line-height: 1.6;
+  color: var(--color-text-muted, #8b949e);
+  outline: none;
+  flex: 1;
+  white-space: pre-wrap;
+}
+
+/* title+list: lista con viñeta */
+.scene-css3d .slide__inner--list {
+  gap: 36px;
+}
+
+.scene-css3d .slide__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+}
+
+.scene-css3d .slide__list li {
+  font-size: 39px;
+  line-height: 1.5;
+  color: var(--color-text-muted, #8b949e);
+  padding-left: 54px;
+  position: relative;
+  outline: none;
+}
+
+.scene-css3d .slide__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--slide-accent);
+  opacity: 0.7;
+}
