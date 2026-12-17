@@ -1,0 +1,20 @@
+/* Galería de componentes — estilos */
+.gallery { padding: var(--space-6) var(--space-7); max-width: 1100px; margin: 0 auto; color: var(--color-text); background: var(--color-bg); min-height: 100vh; }
+.gallery__header { border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-4); margin-bottom: var(--space-6); }
+.gallery__title { font-size: var(--font-size-h1); font-weight: var(--font-weight-bold); letter-spacing: -0.5px; margin-bottom: var(--space-2); }
+.gallery__title span { color: var(--color-accent); }
+.gallery__subtitle { color: var(--color-text-muted); font-size: var(--font-size-md); }
+.gallery__stats { display: flex; gap: var(--space-4); margin-top: var(--space-4); font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.gallery__stats strong { color: var(--color-text); }
+.gallery__back { display: inline-flex; margin-bottom: var(--space-4); }
+.gallery__section { margin-bottom: var(--space-7); }
+.gallery__section-header { display: flex; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-3); }
+.gallery__section-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-semibold); color: var(--color-text); }
+.gallery__section-level { font-size: var(--font-size-xs); text-transform: uppercase; letter-spacing: 1px; color: var(--color-text-dim); padding: 2px var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-pill); }
+.gallery__component { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: var(--space-4); overflow: hidden; }
+.gallery__component-header { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); display: flex; align-items: baseline; gap: var(--space-3); }
+.gallery__component-name { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); }
+.gallery__component-desc { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.gallery__component-stage { padding: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; background: linear-gradient(135deg, transparent 49%, var(--color-border-subtle) 49%, var(--color-border-subtle) 51%, transparent 51%) 0 0 / 20px 20px, var(--color-bg); min-height: 80px; }
+.gallery__component-stage > * { flex-shrink: 0; }
+.gallery__footer { margin-top: var(--space-7); padding-top: var(--space-4); border-top: 1px solid var(--color-border); color: var(--color-text-dim); font-size: var(--font-size-sm); }
