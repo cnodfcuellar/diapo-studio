@@ -1,0 +1,168 @@
+/* SequencePanel — organismo · estilos */
+.seq-panel {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  width: 340px;
+  max-height: calc(100vh - 48px - 2 * var(--space-3));
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-panel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.seq-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.seq-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.seq-panel__footer {
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.seq-panel__empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.seq-panel__hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-dim);
+  line-height: var(--line-height-base);
+}
+
+/* Items de secuencia */
+.seq-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+.seq-item:hover { background: var(--color-surface-2); }
+.seq-item--active {
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+.seq-item--dragging { opacity: 0.4; }
+.seq-item--drop {
+  border-color: var(--color-accent);
+  box-shadow: 0 -2px 0 0 var(--color-accent) inset;
+}
+
+.seq-item__handle {
+  font-size: 14px;
+  color: var(--color-text-dim);
+  cursor: grab;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.seq-item__handle:active { cursor: grabbing; }
+
+.seq-item__index {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text);
+  min-width: 20px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+}
+
+.seq-item__swatch {
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.seq-item__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.seq-item__name {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.seq-item__info .badge {
+  font-size: 9px;
+  padding: 2px 7px;
+  align-self: flex-start;
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.seq-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.5;
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+}
+.seq-item:hover .seq-item__actions,
+.seq-item--active .seq-item__actions {
+  opacity: 1;
+}
+
+.seq-item__actions .btn--icon {
+  width: 22px;
+  height: 22px;
+  color: var(--color-text-muted);
+}
+.seq-item__actions .btn--icon:hover {
+  background: var(--color-surface-3);
+  color: var(--color-text);
+}
+
+/* En la galería, el panel se muestra inline */
+.gallery__component-stage .seq-panel {
+  position: static;
+  max-height: 360px;
+  width: 100%;
+  box-shadow: none;
+}
